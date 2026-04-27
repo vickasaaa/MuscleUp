@@ -1,0 +1,7 @@
+{
+  "name": "MuscleUp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
