@@ -17,7 +17,7 @@ export class HomePage {
   totalProtein: number = 0;
   status: string = '';
 
-  showModal = false;
+  showFoods: boolean = false;
 
   foods = [
     { name: 'Telur', protein_per_unit: 6, unit: 'butir', qty: 0 },
@@ -28,24 +28,18 @@ export class HomePage {
     { name: 'Tempe', protein_per_unit: 0.19, unit: 'gram', qty: 0 }
   ];
 
-  // AUTO HITUNG TARGET
+  // HITUNG TARGET + TAMPILKAN MAKANAN
   calculateTarget() {
     if (this.weight > 0) {
       this.targetProtein = this.weight * 2;
+      this.showFoods = true;
     } else {
       this.targetProtein = 0;
+      this.showFoods = false;
     }
   }
 
-  openModal() {
-    if (!this.weight) return;
-    this.showModal = true;
-  }
-
-  closeModal() {
-    this.showModal = false;
-  }
-
+  // HITUNG TOTAL PROTEIN
   calculateTotal() {
     let total = 0;
 
@@ -56,9 +50,9 @@ export class HomePage {
 
     this.totalProtein = total;
     this.updateStatus();
-    this.closeModal();
   }
 
+  // UPDATE STATUS
   updateStatus() {
     if (this.totalProtein >= this.targetProtein) {
       this.status = 'TERPENUHI ✅';
@@ -67,11 +61,14 @@ export class HomePage {
     }
   }
 
+  // RESET
   reset() {
     this.weight = 0;
     this.targetProtein = 0;
     this.totalProtein = 0;
     this.status = '';
+    this.showFoods = false;
+
     this.foods.forEach(f => f.qty = 0);
   }
 }

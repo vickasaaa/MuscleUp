@@ -35,3 +35,37 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* =========================
+   GLOBAL FONT (NO INTERNET)
+========================= */
+* {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.3px;
+}
+
+/* HEADING biar lebih tegas kayak Poppins */
+h1, h2, h3 {
+  font-weight: 600;
+}
+
+/* BUTTON biar lebih smooth */
+button {
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+/* INPUT biar lebih enak dibaca */
+input, ion-input {
+  font-size: 16px;
+}
+
+/* OPTIONAL: SCROLLBAR (biar keren di desktop) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF6A3D;
+  border-radius: 10px;
+}

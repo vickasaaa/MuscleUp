@@ -1,84 +1,55 @@
-<ion-header>
-  <ion-toolbar class="header">
-    <ion-title>Kalkulator Protein</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content fullscreen="true">
 
-<ion-content class="dark ion-padding">
+  <div class="container">
 
-  <!-- INPUT BERAT -->
-  <ion-card class="card">
-    <ion-card-content>
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="assets/kalkulator.png" />
+      <h1>MuscleUp</h1>
+    </div>
 
-      <ion-item class="input">
-        <ion-label position="floating">Berat Badan (kg)</ion-label>
-        <ion-input type="number" [(ngModel)]="weight" (ionInput)="calculateTarget()"></ion-input>
-      </ion-item>
+    <!-- INPUT BERAT -->
+    <div class="card fade-in">
+      <label>Berat Badan (kg)</label>
+      <input type="number" [(ngModel)]="weight" />
 
-      <h2 *ngIf="targetProtein">Target Protein: {{targetProtein}} gram</h2>
+      <button class="primary-btn" (click)="calculateTarget()">
+        Hitung Kebutuhan
+      </button>
 
-      <ion-button expand="full" class="btn-gold" (click)="openModal()">
-        Pilih Makanan
-      </ion-button>
+      <h2 *ngIf="targetProtein">
+        Target: {{targetProtein}} gram
+      </h2>
+    </div>
 
-    </ion-card-content>
-  </ion-card>
+    <!-- PILIH MAKANAN -->
+    <div *ngIf="showFoods" class="card fade-in">
 
-  <!-- HASIL -->
-  <ion-card *ngIf="totalProtein > 0" class="card result">
-    <ion-card-content>
+      <h2 class="title">Pilih Makanan</h2>
 
-      <h1>{{totalProtein | number:'1.0-0'}} gram</h1>
+      <div *ngFor="let food of foods" class="food-item">
+        <div>
+          <h3>{{food.name}}</h3>
+          <small>{{food.unit}}</small>
+        </div>
 
-      <ion-progress-bar [value]="totalProtein / targetProtein"></ion-progress-bar>
+        <input type="number" [(ngModel)]="food.qty" />
+      </div>
 
-      <p [ngClass]="status === 'TERPENUHI ✅' ? 'ok' : 'not-ok'">
-        {{status}}
-      </p>
+      <button class="secondary-btn" (click)="calculateTotal()">
+        HITUNG TOTAL
+      </button>
 
-    </ion-card-content>
-  </ion-card>
+      <div class="result" *ngIf="totalProtein">
+        <h2>Total: {{totalProtein | number:'1.0-0'}} gram</h2>
+        <p>Status: {{status}}</p>
+      </div>
 
-  <ion-button expand="full" color="danger" (click)="reset()">RESET</ion-button>
+    </div>
+
+    <!-- RESET -->
+    <button class="reset-btn" (click)="reset()">RESET</button>
+
+  </div>
 
 </ion-content>
-
-<!-- MODAL -->
-<ion-modal [isOpen]="showModal">
-  <ng-template>
-
-    <ion-header>
-      <ion-toolbar class="header">
-        <ion-title>Pilih Makanan</ion-title>
-
-        <ion-buttons slot="end">
-          <ion-button class="btn-hitung" (click)="calculateTotal()">
-            HITUNG
-          </ion-button>
-        </ion-buttons>
-
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content class="dark ion-padding">
-
-      <ion-list>
-        <ion-item *ngFor="let food of foods" class="food">
-
-          <ion-label>
-            <h2>{{food.name}}</h2>
-            <p>{{food.unit}}</p>
-          </ion-label>
-
-          <ion-input
-            type="number"
-            [(ngModel)]="food.qty">
-          </ion-input>
-
-        </ion-item>
-      </ion-list>
-
-    </ion-content>
-
-  </ng-template>
-</ion-modal>
